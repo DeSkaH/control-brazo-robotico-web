@@ -1,16 +1,34 @@
-# React + Vite
+# Master Control DH - Simulador de Cinemática para Brazos Robóticos
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este proyecto es un simulador analítico y visualizador 3D en tiempo real para la configuración cinemática de brazos robóticos interactivos, basado en la teoría de matrices de transformación homogénea utilizando los parámetros de **Denavit-Hartenberg (DH)**.
 
-Currently, two official plugins are available:
+La herramienta permite modelar robots desde 2 hasta 6 grados de libertad (GDL), ideal para auditar y validar cálculos analíticos universitarios frente a modelos mecánicos virtuales y físicos.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Características Actuales (Fase 1.0)
 
-## React Compiler
+- **Modelado Dinámico de Componentes:** Configuración fluida de parámetros estructurales ($d_i, a_i, \alpha_i$) y articulares ($\theta_i$) mediante un panel de control avanzado.
+- **Auditoría de Matrices en Cascada:** Visualización vertical completa de todas las matrices de transformación local ($A_1, A_2, A_3, \dots$) y cálculo en tiempo real de la transformación total acumulada ($T_n^0$) del efector final.
+- **Entorno Gráfico 3D:** Renderizado tridimensional interactivo utilizando mallas físicas con acabados metálicos y vectores de referencia DH integrados.
+- **Actuador Final Sincronizado:** Control global centralizado para la apertura y cierre simétrico de las pinzas (gripper) del robot.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tecnologías Utilizadas
 
-## Expanding the ESLint configuration
+- **Frontend Core:** React + Vite (Entorno rápido de desarrollo)
+- **Gráficos 3D:** Three.js / React Three Fiber / @react-three/drei
+- **Administración de Estado:** Zustand (Memoria global reactiva y centralizada)
+- **Estilos:** CSS modular optimizado para interfaces de ingeniería
+- **Despliegue:** Plataforma Surge
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## ⚙️ Estructura del Proyecto
+
+- `src/components/3d/`: Contiene el modelo renderizado del brazo (`RobotArm.jsx`) y las lógicas visuales.
+- `src/components/ui/`: Componentes de interfaz como el panel de variables (`ControlPanel.jsx`) y el despliegue analítico (`MatrixDisplay.jsx`).
+- `src/math/`: Motor de cálculo matemático para las matrices homogéneas cinemáticas.
+- `src/store/`: Estado de Zustand para comunicar la interfaz de usuario con el renderizado 3D de forma síncrona.
+
+## 🔮 Próximos Pasos (Fase 2.0 - Conexión Física)
+
+El mapa de ruta para la siguiente versión del proyecto incluye:
+1. **Módulo de Cinemática Inversa:** Resolución geométrica y numérica para el posicionamiento cartesiano del efector final.
+2. **Puente de Comunicación Hardware:** Implementación de protocolos a través de **Web Serial API** (USB) o **WebSockets** (Wi-Fi) para transmitir los arreglos de ángulos calculados en tiempo real hacia un microcontrolador ESP32.
+3. **Control de Servomotores Reales:** Sincronización del gemelo virtual con los movimientos de los actuadores físicos del brazo robótico.
