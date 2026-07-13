@@ -1,20 +1,27 @@
+import React, { Suspense } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls, Grid } from '@react-three/drei'
 import RobotArm from './RobotArm'
 
 export default function SceneCanvas() {
     return (
-        <Canvas camera={{ position: [10, 10, 15], fov: 45 }}>
-            {/* Iluminación básica */}
-            <ambientLight intensity={0.6} />
-            <directionalLight position={[10, 20, 10]} intensity={1.5} />
+        <Canvas
+            shadows
+            camera={{ position: [5, 5, 5], fov: 50 }}
+            style={{ background: '#111' }}
+        >
+            {/* Luces para encender la escena */}
+            <ambientLight intensity={1.5} />
+            <directionalLight position={[10, 10, 5]} intensity={2} />
 
-            {/* Entorno: Cuadrícula y controles de cámara */}
-            <Grid infiniteGrid fadeDistance={40} sectionColor="#666" cellColor="#222" />
-            <OrbitControls makeDefault />
+            {/* Controles del ratón y la cuadrícula del piso */}
+            <OrbitControls />
+            <Grid infiniteGrid fadeDistance={20} />
 
-            {/* Nuestro Brazo Robótico */}
-            <RobotArm />
+            {/* El componente de tu brazo robótico */}
+            <Suspense fallback={null}>
+                <RobotArm />
+            </Suspense>
         </Canvas>
-    )
+    );
 }

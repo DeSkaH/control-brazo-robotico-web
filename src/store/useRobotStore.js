@@ -1,26 +1,28 @@
 import { create } from 'zustand'
 
 export const useRobotStore = create((set) => ({
-    dof: 3, // Grados de libertad iniciales (rango 2 a 6)
+    // 1. Fijamos los Grados de Libertad iniciales a 6 (el total de tu brazo físico)
+    dof: 6,
     showFrames: true, // Interruptor para mostrar/ocultar marcos de referencia DH
 
-    // --- NUEVAS VARIABLES DEL GRIPPER ---
-    gripperAperture: 0.05, // Apertura inicial en metros/unidades virtuales
+    // --- VARIABLES DEL GRIPPER ---
+    gripperAperture: 0.05,
     setGripperAperture: (aperture) => set({ gripperAperture: aperture }),
     // ------------------------------------
 
-    // Tabla de parámetros DH iniciales para cada junta potencial (hasta 6)
-    // Cada fila representa: theta (deg), d, a, alpha (deg)
+    // 2. Agregamos theta inicial en 90° (Home de los servos) y sus límites físicos (0° a 180°)
+    // Mantenemos tus parámetros estructurales d, a, y alpha intactos
     dhParameters: [
-        { id: 1, theta: 0, d: 2, a: 0, alpha: 90 },
-        { id: 2, theta: 0, d: 0, a: 3, alpha: 0 },
-        { id: 3, theta: 0, d: 0, a: 2, alpha: 0 },
-        { id: 4, theta: 0, d: 1, a: 0, alpha: -90 },
-        { id: 5, theta: 0, d: 1, a: 0, alpha: 90 },
-        { id: 6, theta: 0, d: 0.5, a: 0, alpha: 0 },
+        { id: 1, theta: 90, minTheta: 0, maxTheta: 180, d: 2, a: 0, alpha: 90 },
+        { id: 2, theta: 90, minTheta: 0, maxTheta: 180, d: 0, a: 3, alpha: 0 },
+        { id: 3, theta: 90, minTheta: 0, maxTheta: 180, d: 0, a: 2, alpha: 0 },
+        { id: 4, theta: 90, minTheta: 0, maxTheta: 180, d: 1, a: 0, alpha: -90 },
+        { id: 5, theta: 90, minTheta: 0, maxTheta: 180, d: 1, a: 0, alpha: 90 },
+        { id: 6, theta: 63, minTheta: 63, maxTheta: 114, d: 0.5, a: 0, alpha: 0 },
     ],
 
-    setDof: (newDof) => set({ dof: Math.max(2, Math.min(6, newDof)) }),
+    // Dejamos esta función por compatibilidad, pero ahora limitamos el rango estrictamente a 6 GDL
+    setDof: (newDof) => set({ dof: 6 }),
 
     toggleFrames: () => set((state) => ({ showFrames: !state.showFrames })),
 
